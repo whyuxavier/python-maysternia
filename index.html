@@ -71,72 +71,20 @@
 <!-- ================= ГОЛОВНА ================= -->
 <div id="home" class="home">
  <header class="top">
-  <a class="brand" href="./" aria-label="Python Майстерня — на головну"><span class="bl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8l5 4-5 4"/><path d="M12 17h7" class="y"/></svg></span><b>Python Майстерня</b></a>
   <span class="grow"></span>
-  <nav class="hgr" aria-label="Курси «Python з нуля»"><a href="../learn-python-7/" title="Курс «Python з нуля» для 7 класу">7 клас</a><a href="../learn-python-8/" title="Курс «Python з нуля» для 8 класу">8 клас</a><a href="../learn-python-9/" title="Курс «Python з нуля» для 9 класу">9 клас</a></nav>
   <button class="ib" data-panel aria-label="Панель керування" title="Панель керування" aria-controls="panel" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
  </header>
- <main class="hero">
-  <div class="hero-txt">
-   <h1>Пиши й запускай <span>Python</span> просто в браузері</h1>
-   <div class="cmds" role="group" aria-label="Почати роботу">
-    <button class="cmd" id="hNew"><svg><use href="#i-plus"/></svg><span class="cd">Створити новий файл</span></button>
-    <button class="cmd" id="hOpen"><svg><use href="#i-up"/></svg><span class="cd">Відкрити файл</span></button>
-    <button class="cmd" id="hTasks"><svg><use href="#i-task"/></svg><span class="cd">Завдання з курсів</span></button>
-    <button class="cmd" id="hCont" hidden><svg><use href="#i-files"/></svg><span class="cd" id="hContT">Продовжити роботу</span></button>
-   </div>
-   <div class="fcards" id="hFiles" hidden><p class="lh">Останні файли</p><div class="fgrid" id="hFilesG"></div><button class="fmore" id="hMore" aria-controls="hFilesG" aria-expanded="false" hidden><span id="hMoreT"></span><svg><use href="#i-chev"/></svg></button></div>
+ <main class="hm">
+  <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l5 4-5 4"/><path d="M12 17h7" class="y"/></svg>Python Майстерня</h1>
+  <div class="tiles" role="group" aria-label="Почати роботу">
+   <button class="tile" id="hNew"><svg><use href="#i-plus"/></svg><b>Новий файл</b></button>
+   <button class="tile" id="hOpen"><svg><use href="#i-up"/></svg><b>Відкрити файл</b></button>
+   <button class="tile" id="hTasks"><svg><use href="#i-task"/></svg><b>Завдання з курсів</b></button>
   </div>
-  <div class="hero-art" aria-hidden="true">
-   <svg class="art" viewBox="0 0 560 430" role="img">
-    <rect class="a-win" x="6" y="6" width="548" height="418" rx="16"/>
-    <!-- заголовок і меню -->
-    <path class="a-bar" d="M6 22a16 16 0 0 1 16-16h516a16 16 0 0 1 16 16v26H6z"/>
-    <circle cx="28" cy="27" r="5" class="a-d1"/><circle cx="45" cy="27" r="5" class="a-d2"/><circle cx="62" cy="27" r="5" class="a-d3"/>
-    <text x="86" y="31" class="a-menu">Файл    Змінити    Запуск    Про програму</text>
-    <rect x="436" y="15" width="104" height="24" rx="7" class="a-run"/>
-    <path d="M448 21.5v11l9-5.5z" class="a-runi"/><text x="463" y="31.5" class="a-runt">Запустити</text>
-    <!-- вкладки файлів -->
-    <rect x="6" y="48" width="548" height="32" class="a-tabs"/>
-    <rect x="18" y="54" width="92" height="26" rx="6" class="a-tab on"/><text x="34" y="71.5" class="a-tabt on">main.py</text>
-    <text x="128" y="71.5" class="a-tabt">імена.txt</text>
-    <text x="216" y="71.5" class="a-tabt">кіт.png</text>
-    <!-- код -->
-    <rect x="6" y="80" width="548" height="196" class="a-ed"/>
-    <rect x="6" y="80" width="40" height="196" class="a-gut"/>
-    <g class="a-ln"><text x="30" y="108">1</text><text x="30" y="134">2</text><text x="30" y="160">3</text><text x="30" y="186">4</text><text x="30" y="212">5</text><text x="30" y="238">6</text></g>
-    <g class="a-code">
-     <text x="60" y="108" class="tl" style="--d:.25s"><tspan class="k">with</tspan> <tspan class="b">open</tspan>(<tspan class="s">"імена.txt"</tspan>) <tspan class="k">as</tspan> f:</text>
-     <text x="60" y="134" class="tl" style="--d:.6s">    names = f.read().split()</text>
-     <text x="60" y="160" class="tl" style="--d:.95s">name = <tspan class="b">input</tspan>(<tspan class="s">"Ім'я: "</tspan>)</text>
-     <text x="60" y="186" class="tl" style="--d:1.3s"><tspan class="k">if</tspan> name <tspan class="k">in</tspan> names:</text>
-     <text x="60" y="212" class="tl" style="--d:1.65s">    <tspan class="b">print</tspan>(<tspan class="s">f"Привіт, </tspan>{name}<tspan class="s">!"</tspan>)</text>
-     <text x="60" y="238" class="tl" style="--d:2s"><tspan class="b">print</tspan>(<tspan class="s">"У списку:"</tspan>, <tspan class="b">len</tspan>(names))</text>
-    </g>
-    <rect x="60" y="249" width="2" height="18" class="a-caret"/>
-    <!-- консоль -->
-    <rect x="6" y="276" width="548" height="30" class="a-ch"/>
-    <text x="24" y="296" class="a-cht">Консоль</text>
-    <path d="M6 306h548v102a16 16 0 0 1-16 16H22a16 16 0 0 1-16-16z" class="a-con"/>
-    <g class="a-out">
-     <text x="24" y="333" class="co" style="--d:2.55s"><tspan class="m">Ім'я: </tspan><tspan class="in">Оля</tspan></text>
-     <text x="24" y="359" class="co" style="--d:2.85s">Привіт, Оля!</text>
-     <text x="24" y="385" class="co" style="--d:3.1s">У списку: 28</text>
-     <text x="24" y="410" class="co" style="--d:3.35s"><tspan class="p">&gt;&gt;&gt;</tspan></text>
-    </g>
-   </svg>
-  </div>
+  <button class="hcont" id="hCont" hidden><svg><use href="#i-files"/></svg><span id="hContT">Продовжити роботу</span></button>
+  <div class="fcards" id="hFiles" hidden><p class="lh">Останні файли</p><div class="fgrid" id="hFilesG"></div><button class="fmore" id="hMore" aria-controls="hFilesG" aria-expanded="false" hidden><span id="hMoreT"></span><svg><use href="#i-chev"/></svg></button></div>
+  <nav class="hgr" aria-labelledby="hgrT"><p id="hgrT">Курс «Python з нуля»</p><a href="../learn-python-7/">7 клас</a><a href="../learn-python-8/">8 клас</a><a href="../learn-python-9/">9 клас</a></nav>
  </main>
- <section class="crs" aria-labelledby="crsT">
-  <h2 id="crsT">Python з нуля українською</h2>
-  <p>Безкоштовні курси для початківців: уроки, завдання з перевіркою і код просто в браузері.</p>
-  <div class="crsg">
-   <a href="../learn-python-7/"><b>7 клас</b><span>21 урок: print, змінні, умови, підпрограми й перші вікна</span></a>
-   <a href="../learn-python-8/"><b>8 клас</b><span>23 уроки: введення даних, вікна tkinter, логіка й цикли</span></a>
-   <a href="../learn-python-9/"><b>9 клас</b><span>20 уроків: списки, рядки, словники, модулі й файли</span></a>
-  </div>
-  <p class="crsl">Теорія й приклади: <a href="../learn-python-7/uroky/">7 клас</a>, <a href="../learn-python-8/uroky/">8 клас</a>, <a href="../learn-python-9/uroky/">9 клас</a>. Далі можна взятися за <a href="../learn-web/">веб-програмування</a>.</p>
- </section>
 </div>
 
 <!-- ================= РЕДАКТОР ================= -->
