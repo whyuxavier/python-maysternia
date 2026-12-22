@@ -451,6 +451,18 @@ const G=f=>((f||[]).find(x=>x[0]==='grades.py')||['',''])[1];
 const M=f=>((f||[])[0]||['',''])[1];
 const tKey=t=>t.g+'-'+t.n;
 const TBY={};TASKS.forEach(t=>{TBY[tKey(t)]=t});
+/* грудень 2026: завдання оновлено за курсами, номери уроків змінилися —
+   один раз переносимо файли й позначки «виконано» на нові номери ('' — завдання більше немає, файл учня лишається) */
+const TASKS_V=2;
+if(S.get('tver',1)<TASKS_V){
+ const mv={'7-7':'','7-8':'7-7','7-9':'','7-10':'7-8','7-11':'7-9','7-12':'7-10','7-13':'','7-14':'','7-15':'','7-16':'','7-17':'','7-18':'','7-19':'','7-20':'7-13','8-1':'8-2','8-2':'','8-3':'8-4','8-4':'8-3','8-5':'8-10','8-6':'8-11','8-7':'8-14','8-8':'8-15','8-9':'8-16','8-10':'8-6','8-11':'8-7','8-13':'8-19','8-14':'8-20','8-15':'8-21','8-16':'8-22','9-4':'9-5','9-5':'9-6','9-6':'9-8','9-7':'9-9','9-8':'9-10','9-9':'9-11','9-10':'9-12','9-11':'9-16','9-12':'9-17','9-13':'9-18','9-14':'9-19','9-15':'9-14'};
+ const nk=k=>k in mv?mv[k]:k,ob=S.get('tbind',null);
+ if(ob){const nb={};for(const k in ob)if(TBY[nk(k)])nb[nk(k)]=ob[k];S.set('tbind',nb)}
+ S.set('tdone',[...new Set(S.get('tdone',[]).map(nk))].filter(k=>TBY[k]));
+ S.set('tman',{});S.set('tres',{});
+ const c=S.get('tcur',null);if(c)S.set('tcur',TBY[nk(c)]?nk(c):null);
+ S.set('tver',TASKS_V);
+}
 const tBind=S.get('tbind',{}),tMan=S.get('tman',{}),tRes=S.get('tres',{});
 let tDone=new Set(S.get('tdone',[])),tG=S.get('tg',0),tCur=null;
 const COURSE_T={7:'Python з нуля',8:'Основи Python і графічний інтерфейс',9:'Списки, рядки, словники, файли та ігри'};
@@ -506,6 +518,13 @@ $('.tf').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;tG=+b.dat
 $('#tSearch').oninput=renderTaskList;
 $('#tItems').onclick=e=>{const b=e.target.closest('[data-k]');if(b)openTask(b.dataset.k,false,true)};
 function markDone(){const m=$('#tMark');if(m){const d=tDone.has(tCur);m.hidden=!d}}
+/* підказки: звичайні, потім сильніші — план дій і каркас коду з пропусками */
+function hintsHTML(t){
+ const a=(t.hints||[]).map(x=>'<p>'+x+'</p>');
+ if(t.hx&&t.hx.p)a.push('<ol class="hxp">'+t.hx.p.map(x=>'<li>'+x+'</li>').join('')+'</ol>');
+ if(t.hx&&t.hx.k)a.push('<p>Заміни <code>___</code> на потрібний код.</p><pre class="io hxk">'+hlPy(t.hx.k)+'</pre>');
+ return a.length?'<h3 class="tsub">Підказки</h3><div class="hints">'+a.map((x,i)=>'<details><summary>Підказка '+(i+1)+'</summary>'+x+'</details>').join('')+'</div>':'';
+}
 function openTask(k,noHash,open){
  const t=TBY[k];if(!t)return;
  tCur=k;S.set('tcur',k);setSide('tasks',open);
@@ -521,7 +540,7 @@ function openTask(k,noHash,open){
   '<h3 class="tsub">Вимоги</h3><ul class="chk" id="tChk">'+t.ok.map((x,i)=>{const r=t.au[i],auto=r!=null;
    return '<li class="'+(auto?'au':'mn')+'"><label><input type="checkbox" data-c="'+i+'"'+(auto?' disabled tabindex="-1"':'')+'><span>'+x+(auto?'<svg class="ai" aria-label="перевіряється автоматично"><title>Перевіряється автоматично</title><use href="#i-bolt"/></svg>':'<small class="tcl">відміть сам</small>')+'</span></label></li>'}).join('')+'</ul>'+
   (T?'<div class="tst"><button class="btn" id="tRun"><svg><use href="#i-task"/></svg>Перевірити завдання</button><span class="hint">Програма запуститься '+(T.some(x=>x.i&&x.i.length)?'з різними даними ':'')+'й результат порівняється з очікуваним.</span><ol class="tsl" id="tsl"></ol></div>':'')+
-  (t.hints&&t.hints.length?'<h3 class="tsub">Підказки</h3><div class="hints">'+t.hints.map((x,i)=>'<details><summary>Підказка '+(i+1)+'</summary><p>'+x+'</p></details>').join('')+'</div>':'')+
+  (t.note?'<p class="hint">'+t.note+'</p>':'')+hintsHTML(t)+
   '<a class="tlink" href="'+esc(t.u)+'" target="_blank" rel="noopener noreferrer">Теорія до уроку в курсі '+t.g+' класу<svg><use href="#i-ext"/></svg></a>';
  $('#tBack').onclick=()=>{tCur=null;S.set('tcur',null);$('#tDet').hidden=true;$('#tList').hidden=false;renderTaskList();if(location.hash.startsWith('#task='))history.replaceState(null,'','#tasks')};
  $('#tIns').onclick=()=>insertTask(k,false);

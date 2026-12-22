@@ -282,6 +282,8 @@ pre.io{white-space:pre-wrap;font-size:12px;background:var(--cn);margin:4px 0 0}
 .hints details{border:1px solid var(--bd);border-radius:9px;background:var(--sf);padding:0 10px}
 .hints summary{cursor:pointer;padding:7px 0;font-weight:700;font-size:13px;color:var(--ac)}
 .hints p{margin:0 0 8px;font-size:13.5px}
+.hints .hxp{margin:0 0 9px;padding-left:20px;font-size:13.5px}.hints .hxp li{margin:3px 0}
+.hints .hxk{margin:0 0 10px;overflow-x:auto;white-space:pre}
 .tlink{display:inline-flex;align-items:center;gap:5px;margin:16px 0 6px;font-size:13px;font-weight:600;text-decoration:none}
 .tlink svg{width:14px;height:14px}
 .tlink:hover{text-decoration:underline}
